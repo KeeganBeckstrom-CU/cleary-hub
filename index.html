@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cleary Baseball Hub</title>
+<meta name="description" content="Every Cleary Baseball app in one place.">
+<meta name="theme-color" content="#04102a">
+<meta name="apple-mobile-web-app-title" content="CU Hub">
+<link rel="icon" href="img/icon-32.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:BC;font-weight:600;src:url(fonts/barlow-condensed-600.woff2);font-display:swap}
+@font-face{font-family:BC;font-weight:700;src:url(fonts/barlow-condensed-700.woff2);font-display:swap}
+@font-face{font-family:B;font-weight:500;src:url(fonts/barlow-500.woff2);font-display:swap}
+@font-face{font-family:B;font-weight:700;src:url(fonts/barlow-700.woff2);font-display:swap}
+:root{color-scheme:dark;--bg:#04102a;--card:#0a2148;--card2:#0f2c5e;--line:#23457f;--ink:#f1f5fc;--mute:#adbdd9;--red:#c8102e;--teal:#3fd3c5}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:500 16px/1.5 B,system-ui,sans-serif;background:linear-gradient(180deg,var(--bg) 55%,#0a1c48 80%,#4a0f33);min-height:100vh;overflow-wrap:anywhere}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:BC,sans-serif;font-weight:700;line-height:1;margin:0}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+header{position:relative;isolation:isolate;padding:calc(88px + env(safe-area-inset-top)) 0 44px}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,16,42,.5),rgba(4,16,42,.72) 50%,var(--bg)),url(img/clubhouse.webp) 50% 40%/cover}
+.brand{display:flex;align-items:center;gap:26px}
+.brand img{width:clamp(104px,18vw,176px);flex:none;filter:drop-shadow(0 8px 22px rgba(0,0,0,.6))}
+h1{font-size:clamp(42px,8vw,80px);line-height:.92;text-wrap:balance}
+section{padding:26px 0 18px}
+h2{font-size:32px;margin-bottom:16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{position:relative;display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;transition:background .15s,border-color .15s}
+.card:hover{background:var(--card2);border-color:var(--teal)}
+.ic{width:84px;height:84px;border-radius:18px;flex:none;object-fit:cover}
+.tile{display:grid;place-items:center;font:700 44px BC,sans-serif;background:linear-gradient(135deg,#002b5c,#b30838)}
+.players .card{padding:22px;gap:22px}
+.players .ic{width:128px;height:128px;border-radius:26px}
+.players h3{font-size:36px}
+h3{font-size:27px;margin:4px 0 6px}
+h3 a{color:inherit;text-decoration:none}
+h3 a::after{content:"";position:absolute;inset:0;border-radius:16px}
+.card p{margin:0;color:var(--mute);line-height:1.42}
+.more{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px;margin:4px 14px -8px 0;color:var(--teal);font-weight:700}
+.bench{margin-top:26px;border-top:1px solid var(--line);padding-top:38px}
+.bench>p{color:var(--mute);margin:-6px 0 18px;max-width:62ch}
+.row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.3fr) auto;gap:8px 18px;align-items:center;padding:13px 0;border-top:1px solid rgba(63,100,165,.45)}
+.row b{font:700 21px/1.15 BC,sans-serif;display:block}
+.row span{color:var(--mute);font-size:15px}
+.acts{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 15px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px B,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--teal);background:var(--card2)}
+.btn.red{background:var(--red);border-color:var(--red)}.btn.red:hover{background:#e01b3b}
+.add{margin:26px 0 0;padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.add p{margin:6px 0 0;color:var(--mute);max-width:52ch}
+.add .acts{flex-wrap:wrap}
+#manual{width:100%;min-height:130px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font:500 15px/1.45 B,sans-serif}
+footer.wrap{padding:44px 20px calc(34px + env(safe-area-inset-bottom));color:#d3dbec;font-size:15px}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--teal);color:#04102a;font-weight:700;padding:11px 18px;border-radius:12px;width:max-content;max-width:calc(100vw - 32px);opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media(max-width:700px){header{padding-top:calc(60px + env(safe-area-inset-top));padding-bottom:26px}.brand{gap:18px}.players .card{padding:16px;gap:16px}.players .ic{width:96px;height:96px;border-radius:20px}.players h3{font-size:30px}.row{grid-template-columns:1fr}.row .acts .btn{flex:1}.add .acts,.add .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap brand"><img src="img/cu-logo.svg" alt="Cleary University" width="200" height="116"><h1>Cleary Baseball Hub</h1></div></header>
+<main class="wrap">
+  <section class="players"><h2>Player apps</h2><div class="grid" id="players"></div></section>
+  <section><h2>Scouting and reports</h2><div class="grid" id="staff"></div></section>
+  <section id="buildingSec" hidden><h2>Still being built</h2><div class="grid" id="building"></div></section>
+  <section class="bench"><h2>For Beck and Marty</h2>
+    <p>Before you change an app, copy its prompt and paste it into Claude. It sends Claude to the right repo and tells it to get the latest version first.</p>
+    <div id="rows"></div>
+    <div class="add"><div><h3>Add a project</h3><p>Copy the prompt, paste it into Claude and describe what you made. Or add it to the list yourself on GitHub.</p></div>
+      <div class="acts"><button class="btn red" id="addBtn">Copy add prompt</button><a class="btn" href="https://github.com/KeeganBeckstrom-CU/cleary-hub/edit/main/projects.js">Edit the list</a></div></div>
+    <textarea id="manual" hidden readonly aria-label="Prompt to copy"></textarea>
+  </section>
+</main>
+<footer class="wrap">Cleary University Baseball, Howell, Michigan</footer>
+<div id="toast" role="status"></div>
+<script src="projects.js"></script>
+<script>
+(function(){
+var P=window.HUB_PROJECTS||[],$=function(i){return document.getElementById(i)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function link(t,u,c){var a=el('a',c,t);a.href=/^https?:\/\//.test(u||'')?u:'#';return a}
+P.forEach(function(p){
+  var g=$(p.group)?p.group:'building',c=el('article','card'),i;
+  if(g==='building')$('buildingSec').hidden=false;
+  if(p.icon){i=el('img','ic');i.src=p.icon;i.alt=''}else{i=el('div','ic tile',p.name.charAt(0));i.setAttribute('aria-hidden','true')}
+  var d=el('div'),h=el('h3');h.append(link(p.name,p.url));d.append(h,el('p','',p.about));
+  (p.more||[]).forEach(function(m){d.append(link(m.name,m.url,'more'))});
+  c.append(i,d);$(g).append(c);
+  if(!p.repo)return;
+  var r=el('div','row'),n=el('div'),s=el('span','','Ask '+p.lead),a=el('div','acts'),b=el('button','btn','Copy prompt');
+  n.append(el('b','',p.name),s);
+  var w=el('span');w.dataset.repo=p.repo.toLowerCase();
+  b.setAttribute('aria-label','Copy the Claude prompt for '+p.name);
+  b.onclick=function(){copy('Work in the GitHub repo '+p.repo+' ('+p.name+', live at '+p.url+'). Pull the latest main before changing anything, and check for open branches or pull requests from the other coach. Follow CLAUDE.md if the repo has one. Use a branch and a pull request for big changes. Do not make a copy of the site or a new repo.\n\nWhat I want to change: ')};
+  var gh=link('GitHub','https://github.com/'+p.repo,'btn');gh.setAttribute('aria-label',p.name+' on GitHub');
+  a.append(b,gh);r.append(n,w,a);$('rows').append(r);
+});
+$('addBtn').onclick=function(){copy('Add my project to the Cleary Baseball Hub. Work in the GitHub repo KeeganBeckstrom-CU/cleary-hub: pull the latest main, read CLAUDE.md, and add an entry to projects.js. Check that it is not already on the list.\n\nMy project (name, link, GitHub repo, what it does, who leads it): ')};
+var tm;function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(function(){$('toast').classList.remove('on')},2600)}
+function copy(t){
+  function no(){var m=$('manual');m.hidden=false;m.value=t;m.focus();m.select();toast('Copy the selected text')}
+  try{navigator.clipboard.writeText(t).then(function(){toast('Copied. Paste it into Claude.')},no)}catch(e){no()}
+}
+/* "Last change" comes from GitHub, one request per owner, kept for 10 minutes. If GitHub doesn't answer, the column stays blank. */
+var owners={};P.forEach(function(p){if(p.repo)owners[p.repo.split('/')[0]]=1});
+function show(list){list.forEach(function(r){document.querySelectorAll('[data-repo]').forEach(function(w){
+  if(w.dataset.repo!==r.n)return;
+  var dt=new Date(r.t),o={month:'short',day:'numeric'};if(dt.getFullYear()!==new Date().getFullYear())o.year='numeric';
+  w.textContent='Last change '+dt.toLocaleDateString('en-US',o)+(r.o?', '+r.o+(r.o>1?' open items on GitHub':' open item on GitHub'):'')})})}
+Object.keys(owners).forEach(function(o){
+  var k='cuhub:'+o,c;try{c=JSON.parse(localStorage.getItem(k))}catch(e){}
+  if(c&&Date.now()-c.at<6e5){show(c.l);return}
+  fetch('https://api.github.com/users/'+encodeURIComponent(o)+'/repos?per_page=100').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    var l=j.map(function(r){return{n:r.full_name.toLowerCase(),t:r.pushed_at,o:r.open_issues_count}});show(l);
+    try{localStorage.setItem(k,JSON.stringify({at:Date.now(),l:l}))}catch(e){}
+  }).catch(function(){if(c)show(c.l)})
+});
+})();
+</script>
+</body>
+</html>
