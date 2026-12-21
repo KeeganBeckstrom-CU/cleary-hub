@@ -72,8 +72,8 @@ footer.wrap{padding:44px 20px calc(34px + env(safe-area-inset-bottom));color:#d3
   <section class="bench"><h2>For Beck and Marty</h2>
     <p>Before you change an app, copy its prompt and paste it into Claude. It sends Claude to the right repo and tells it to get the latest version first.</p>
     <div id="rows"></div>
-    <div class="add"><div><h3>Add a project</h3><p>Copy the prompt, paste it into Claude and describe what you made. Or add it to the list yourself on GitHub.</p></div>
-      <div class="acts"><button class="btn red" id="addBtn">Copy add prompt</button><a class="btn" href="https://github.com/KeeganBeckstrom-CU/cleary-hub/edit/main/projects.js">Edit the list</a></div></div>
+    <div class="add"><div><h3>Add a project</h3><p>Copy the prompt, paste it into Claude and describe what you made.</p></div>
+      <div class="acts"><button class="btn red" id="addBtn">Copy add prompt</button></div></div>
     <textarea id="manual" hidden readonly aria-label="Prompt to copy"></textarea>
   </section>
 </main>
@@ -98,8 +98,7 @@ P.forEach(function(p){
   var w=el('span');w.dataset.repo=p.repo.toLowerCase();
   b.setAttribute('aria-label','Copy the Claude prompt for '+p.name);
   b.onclick=function(){copy('Work in the GitHub repo '+p.repo+' ('+p.name+', live at '+p.url+'). Pull the latest main before changing anything, and check for open branches or pull requests from the other coach. Follow CLAUDE.md if the repo has one. Use a branch and a pull request for big changes. Do not make a copy of the site or a new repo.\n\nWhat I want to change: ')};
-  var gh=link('GitHub','https://github.com/'+p.repo,'btn');gh.setAttribute('aria-label',p.name+' on GitHub');
-  a.append(b,gh);r.append(n,w,a);$('rows').append(r);
+  a.append(b);r.append(n,w,a);$('rows').append(r);
 });
 $('addBtn').onclick=function(){copy('Add my project to the Cleary Baseball Hub. Work in the GitHub repo KeeganBeckstrom-CU/cleary-hub: pull the latest main, read CLAUDE.md, and add an entry to projects.js. Check that it is not already on the list.\n\nMy project (name, link, GitHub repo, what it does, who leads it): ')};
 var tm;function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(function(){$('toast').classList.remove('on')},2600)}
@@ -112,12 +111,12 @@ var owners={};P.forEach(function(p){if(p.repo)owners[p.repo.split('/')[0]]=1});
 function show(list){list.forEach(function(r){document.querySelectorAll('[data-repo]').forEach(function(w){
   if(w.dataset.repo!==r.n)return;
   var dt=new Date(r.t),o={month:'short',day:'numeric'};if(dt.getFullYear()!==new Date().getFullYear())o.year='numeric';
-  w.textContent='Last change '+dt.toLocaleDateString('en-US',o)+(r.o?', '+r.o+(r.o>1?' open items on GitHub':' open item on GitHub'):'')})})}
+  w.textContent='Last change '+dt.toLocaleDateString('en-US',o)})})}
 Object.keys(owners).forEach(function(o){
   var k='cuhub:'+o,c;try{c=JSON.parse(localStorage.getItem(k))}catch(e){}
   if(c&&Date.now()-c.at<6e5){show(c.l);return}
   fetch('https://api.github.com/users/'+encodeURIComponent(o)+'/repos?per_page=100').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-    var l=j.map(function(r){return{n:r.full_name.toLowerCase(),t:r.pushed_at,o:r.open_issues_count}});show(l);
+    var l=j.map(function(r){return{n:r.full_name.toLowerCase(),t:r.pushed_at}});show(l);
     try{localStorage.setItem(k,JSON.stringify({at:Date.now(),l:l}))}catch(e){}
   }).catch(function(){if(c)show(c.l)})
 });
