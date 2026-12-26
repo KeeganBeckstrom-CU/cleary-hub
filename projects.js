@@ -11,6 +11,8 @@
    repo    "GitHubName/repo-name" (leave out if it isn't on GitHub)
    icon    a square image in the img folder (leave out to get a letter tile)
    more    optional extra links: [{ name: "Hitting Lab", url: "https://..." }]
+   player  optional: what a player sees under "I play" when the app has its own page for players
+           { ask, about, url, note }
 
    This site is public. Don't put player names, stats, phone numbers or passwords in here. */
 
@@ -45,6 +47,12 @@ window.HUB_PROJECTS = [
     url: "https://keeganbeckstrom-cu.github.io/cleary-pitching-lab/",
     repo: "KeeganBeckstrom-CU/cleary-pitching-lab",
     icon: "img/pitching-lab.webp",
+    player: {
+      ask: "How am I pitching?",
+      about: "Your own numbers, your fall, and the hitters we face in 2027.",
+      url: "https://keeganbeckstrom-cu.github.io/cleary-pitching-lab/mine.html",
+      note: "Pitchers: use your Pitching PDPs sign-in. You only see your own stats."
+    },
     more: [{ name: "Hitting Lab", url: "https://keeganbeckstrom-cu.github.io/cleary-pitching-lab/hitting.html" }]
   },
   {
