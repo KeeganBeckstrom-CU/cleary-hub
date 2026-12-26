@@ -15,7 +15,7 @@
 @font-face{font-family:BC;font-weight:700;src:url(fonts/barlow-condensed-700.woff2);font-display:swap}
 @font-face{font-family:B;font-weight:500;src:url(fonts/barlow-500.woff2);font-display:swap}
 @font-face{font-family:B;font-weight:700;src:url(fonts/barlow-700.woff2);font-display:swap}
-:root{color-scheme:dark;--bg:#04102a;--card:#0a2148;--card2:#0f2c5e;--line:#23457f;--ink:#f1f5fc;--mute:#adbdd9;--red:#c8102e;--teal:#3fd3c5}
+:root{--ease:cubic-bezier(.23,1,.32,1);color-scheme:dark;--bg:#04102a;--card:#0a2148;--card2:#0f2c5e;--line:#23457f;--ink:#f1f5fc;--mute:#adbdd9;--red:#c8102e;--teal:#3fd3c5}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:var(--bg)}
@@ -60,6 +60,22 @@ footer.wrap{padding:44px 20px calc(34px + env(safe-area-inset-bottom));color:#d3
 #toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--teal);color:#04102a;font-weight:700;padding:11px 18px;border-radius:12px;width:max-content;max-width:calc(100vw - 32px);opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
 @media(max-width:700px){header{padding-top:calc(60px + env(safe-area-inset-top));padding-bottom:26px}.brand{gap:18px}.players .card{padding:16px;gap:16px}.players .ic{width:96px;height:96px;border-radius:20px}.players h3{font-size:30px}.row{grid-template-columns:1fr}.row .acts .btn{flex:1}.add .acts,.add .btn{width:100%}}
+/* polish: spacing, press feel, phone rows */
+::selection{background:var(--red);color:#fff}
+h1,h2,h3{letter-spacing:.005em;text-wrap:balance}
+section{padding:34px 0 22px}
+section.players{padding-top:14px}
+h2{margin-bottom:18px}
+.card p{font-size:16px;line-height:1.5;max-width:46ch;text-wrap:pretty}
+.card,.btn{transition:transform .14s var(--ease),background-color .16s ease,border-color .16s ease}
+.card .ic{transition:transform .22s var(--ease)}
+.card:active{transform:scale(.99)}.btn:active{transform:scale(.97)}
+.more:hover{text-decoration-thickness:2px}.more{text-underline-offset:4px}
+.players .card{align-items:center;background:linear-gradient(135deg,#0c2a5b,var(--card))}
+#toast{transform:translate(-50%,8px);transition:opacity .2s ease,transform .24s var(--ease)}#toast.on{transform:translate(-50%,0)}
+@media(hover:hover){.card:hover .ic{transform:scale(1.03)}}
+@media(max-width:700px){section{padding:26px 0 16px}.row{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.row .acts{grid-column:2;grid-row:1/3}.row .acts .btn{flex:none}.row>span:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.card:active,.btn:active,.card:hover .ic{transform:none}#toast{transform:translate(-50%,0)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
