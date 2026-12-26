@@ -5,6 +5,8 @@
    group   which section it goes in: "players", "staff" or "building"
            ("building" is for projects that aren't ready for everyone yet)
    about   one plain sentence on what it does
+   ask     the question it answers, as a player or coach would say it (shown big on the button)
+   lock    true if it needs a coach sign-in
    url     the live link
    repo    "GitHubName/repo-name" (leave out if it isn't on GitHub)
    icon    a square image in the img folder (leave out to get a letter tile)
@@ -15,6 +17,7 @@
 window.HUB_PROJECTS = [
   {
     name: "Pitching PDPs",
+    ask: "What do I throw today?",
     lead: "Beck",
     group: "players",
     about: "The pitching app: today's throwing, arm prep, daily work, logs and the schedule.",
@@ -24,6 +27,7 @@ window.HUB_PROJECTS = [
   },
   {
     name: "CU Lifting",
+    ask: "What do I lift today?",
     lead: "Beck",
     group: "players",
     about: "The 2026-27 lifting program: every phase and every lift, with demo videos.",
@@ -33,6 +37,8 @@ window.HUB_PROJECTS = [
   },
   {
     name: "Pitching Lab",
+    ask: "How are our pitchers doing?",
+    lock: true,
     lead: "Beck",
     group: "staff",
     about: "2026 staff reports, head-to-head compare, 2027 projections and dugout cards.",
@@ -43,6 +49,7 @@ window.HUB_PROJECTS = [
   },
   {
     name: "WHAC Baseball 2027",
+    ask: "Who are we playing?",
     lead: "Beck",
     group: "staff",
     about: "The conference, team by team: player cards, scouting data and recruiting maps.",
@@ -52,6 +59,7 @@ window.HUB_PROJECTS = [
   },
   {
     name: "Great Lakes JUCO Stats",
+    ask: "Who should we recruit?",
     lead: "Beck",
     group: "staff",
     about: "The recruiting board: freshman stats for JUCO programs in five states, plus commitments.",
